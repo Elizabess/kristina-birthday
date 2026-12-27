@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width? initial-scale=1">
+        <title>Сюрприз</title>
+
+        <!--Шрифты-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body class="looked">
+        <!--Фон, будет меняться при прокрутке-->
+        <div id="bg"></div> 
+
+        <!--Блёстки на фоне-->
+        <div id="sparkles"></div>
+
+        <audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+        <!--Кнопка для звука-->
+        <button id="soundBth" aria-label="Включить или выключить музыку">🔊</button>
+
+        <!--Первый сюрприз - звёздочка-->
+        <button id="star" aria-label="Звёздочка">⭐</button>
+
+        <!-- ============ ЧАСТЬ 1. ПОДАРОК ============ -->
+        <section id="gift">
+            <div class="gift-box" id="giftBox">
+                <div class="bow"> <!--бант-->
+                    <span class="loop l"></span> 
+                    <span class="loop r"></span>
+                    <span class="knot"></span>
+                </div>
+                <div class="lid"><span class="ribbon-v"></span></div> <!--крышка-->
+                <div class="body"><span class="ribbon-v"></span></div> <!--корпус-->
+            </div>
+            <p class="gift-hint">Нажми, чтобы открыть ✨</p>
+        </section>
+
+        <!-- ============ ЧАСТЬ 2. НАША ИСТОРИЯ ============ -->
+        <main id="story">
+            <header class="hero">
+                <h1 class="glitter name-click" id="heroTitle"></h1>
+                <p class="hero-sub" id="heroSub"></p>
+                <p class="scroll-hint">Листай вниз ↓</p>
+            </header>
+
+            <!--Тут будут фотки из js-->
+            <section class="timeline" id="timeline"></section>
+
+            <!-- ============ ФИНАЛ ============ -->
+            <section class="finale" id="finale">
+                <h2 class="glitter name-click" id="finalTitle"></h2>
+
+                <div class="cake" id="cake">
+                    <div class="candle" id="candle"> <span class=flame></span></div>
+                    <div class="tier tier-top"></div>
+                    <div class="tier tier-bottom"><span class="age" id="cakeAge"></span></div>
+                    <div class="plate"></div>
+                </div>
+                
+                <p class="blow-hint" id="blowHint">Загадай желание задуй 🕯️<br>(просто нажми на неё)</p>
+
+                <p class="final-wish" id="finalWish"><span class="typed"></span><span class="cursor">|</span></p>
+
+                <p class="from" id="fromLine"></p>
+
+                <!--Второй сюрприз почти невидимая кнопка-->
+                <button id="secretKey" aria-label="Секрет">✦</button>
+            </section>
+        </main>
+
+        <!-- Окно для секретных сообщений и купона -->
+        <div id="modal">
+            <div class="modal-box">
+                <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+                <h3 id="modalTitle"></h3>
+                <p id="modalText"></p>
+            </div>
+        </div>
+
+        <!-- Библиотека конфетти -->
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+        <script src="script.js"></script>
+    </body>
+</html>
